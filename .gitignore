@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+*.log
+.ipynb_checkpoints/
+sam2.1_b.pt

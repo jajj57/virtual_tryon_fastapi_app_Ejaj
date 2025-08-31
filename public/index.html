@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Virtual Try-On</title></head>
+<body>
+  <h2>Virtual Try-On</h2>
+  <form id="tryon-form" enctype="multipart/form-data">
+    <label>Upload Image:</label><br>
+    <input type="file" name="image"><br><br>
+    <label>Select Region:</label><br>
+    <select name="region">
+      <option value="Upper">Upper</option>
+      <option value="Lower">Lower</option>
+    </select><br><br>
+    <label>Clothing Prompt:</label><br>
+    <input type="text" name="prompt"><br><br>
+    <button type="submit">Try On</button>
+  </form>
+
+  <h3>Mask Used:</h3><img id="mask-preview" width="300"/>
+  <h3>Final Result:</h3><img id="result-preview" width="300"/>
+
+  <script>
+    document.getElementById("tryon-form").onsubmit = async function(event) {
+      event.preventDefault();
+      const formData = new FormData(event.target);
+      const response = await fetch("/tryon", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+      document.getElementById("mask-preview").src = "data:image/png;base64," + result.mask_image_b64;
+      document.getElementById("result-preview").src = "data:image/png;base64," + result.final_image_b64;
+    };
+  </script>
+</body>
+</html>
